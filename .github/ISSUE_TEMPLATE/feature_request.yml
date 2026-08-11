@@ -1,0 +1,75 @@
+---
+name: Feature Request
+description: Suggest a new feature or enhancement
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Describe the feature and why it would improve Batata.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+      description: What problem does this solve? What's the user pain point?
+      placeholder: "Users want to see their weekly focus trend at a glance without opening the stats sheet."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the feature you'd like to see
+      placeholder: "Add a mini sparkline chart in the header showing last 7 days' completed pomodoros."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Other ways to solve the same problem
+      placeholder: "Could also show a weekly summary toast on Monday morning."
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Timer / Ring
+        - Tasks
+        - Ambient Audio
+        - Settings / Stats
+        - Theming
+        - Keyboard / Accessibility
+        - Persistence / Sync
+        - Platform (PWA, Desktop)
+        - Other
+
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Design Principles Checklist
+      description: Does this align with Batata's philosophy?
+      options:
+        - label: "Fluid, interruptible motion (springs from presentation value)"
+        - label: "Velocity handoff on gesture boundaries"
+        - label: "Respects reduced motion / transparency / contrast"
+        - label: "No new heavy dependencies (prefer native APIs)"
+        - label: "Privacy-first (local-only, no tracking)"
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups / Sketches (optional)
+      description: Drag & drop images or link to Figma/Excalidraw
+      placeholder: "![mockup](url)"
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Links to related issues, PRs, or inspiration

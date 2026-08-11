@@ -1,0 +1,81 @@
+---
+name: Bug Report
+description: Report a reproducible bug
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the sections below so we can reproduce and fix it quickly.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One-line description of the bug
+      placeholder: "Timer drifts by ~2s per minute when tab is backgrounded"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps to trigger the bug
+      placeholder: |
+        1. Start a 25-min focus session
+        2. Switch to another tab for 5 minutes
+        3. Return — timer shows 22:00 instead of 20:00
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      placeholder: "Timer should show 20:00 (accurate to ±1s)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      placeholder: "Timer shows 22:00 — drifted by 2 minutes"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Timer Mode
+      options:
+        - Focus
+        - Short Break
+        - Long Break
+        - All modes
+
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Conditions
+      options:
+        - label: "Reproducible in **Incognito / Private** window"
+        - label: "Reproducible with **Reduced Motion** enabled"
+        - label: "Reproducible in **Dark Mode**"
+        - label: "Reproducible on **Mobile** (iOS Safari / Chrome Android)"
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Browser, Version
+      placeholder: "macOS 14.5, Chrome 126.0, Node 20.15"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Logs / Errors
+      description: Paste any relevant console output (optional)
+      render: shell
